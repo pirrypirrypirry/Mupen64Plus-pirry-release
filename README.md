@@ -153,17 +153,19 @@ change one yourself if a game runs better for you on another step.
 - **RetroArch with the Vulkan video driver** (Settings → Drivers → Video =
   vulkan). Without Vulkan the core won't start and tells you so.
 - Tested by me on **dArkOS** and **DavOS**. ArkOS is not tested yet.
+- **arkos4clone:** since 1.5.1 the installer also handles its SD card modes
+  (see below). Not tested by me on a real arkos4clone device yet.
 
 ## How to install
 
-**1. Download** `Mupen64Plus-pirry-1.5.zip` from the
-[Releases page](https://github.com/pirrypirrypirry/Mupen64Plus-pirry-release/releases).
+**1. Download** [`Mupen64Plus-pirry-1.5.1.zip`](Mupen64Plus-pirry-1.5.1.zip)
+from this repo.
 
 **2. Unzip it into `roms/tools/`** on the card with your games. You get three files:
 
 - `install_mupen64plus_pirry.sh`
-- `mupen64plus-pirry-1.5.tgz` (the core and all settings, keep it next to the script)
-- `mupen64plus-pirry-1.5-README.txt`
+- `mupen64plus-pirry-1.5.1.tgz` (the core and all settings, keep it next to the script)
+- `mupen64plus-pirry-1.5.1-README.txt`
 
 **3. Run it** on the handheld: **Tools → install_mupen64plus_pirry**.
 Or from a terminal: `bash /roms/tools/install_mupen64plus_pirry.sh`
@@ -184,7 +186,11 @@ screen until you press **Start + Select**. A log is written next to the script
 - copies the shader lists (only those you don't have yet)
 - turns on RetroArch core overrides (`auto_overrides_enable`), otherwise the
   Vulkan setting from the core config is ignored
-- adds the core to the N64 entry in `es_systems.cfg` as the first emulator
+- adds the core to the N64 entry in `es_systems.cfg` as the first emulator.
+  On arkos4clone it also does that in `es_systems.cfg.sd1`, `.sd2` and
+  `.dual`, because its EmulationStation copies one of those over
+  `es_systems.cfg` on every start. 1.5 missed that, so the core was gone again
+  right after the install. That's the only change in 1.5.1, the core is the same.
 - sets N64 to this core and to the `performance` governor in EmulationStation
 
 Before it changes anything, everything is backed up to
