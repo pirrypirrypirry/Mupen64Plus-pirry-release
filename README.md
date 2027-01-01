@@ -151,7 +151,10 @@ change one yourself if a game runs better for you on another step.
 - R36S or another RK3326 handheld (R35S, K36 and similar clones)
 - **RetroArch with the Vulkan video driver** (Settings → Drivers → Video =
   vulkan). Without Vulkan the core won't start and tells you so.
-- Tested by me on **dArkOS** and **DavOS**. ArkOS is not tested yet.
+- Tested by me on **DavOS** (11152026). **dArkOSen** needs the 5.10 kernel and a
+  RetroArch that was built with Vulkan; the kernel package alone is not enough.
+  ArkOS is not tested yet. The installer checks this first and changes nothing
+  if Vulkan is missing.
 - **arkos4clone:** since 1.5.1 the installer also handles its SD card modes
   (see below). Not tested by me on a real arkos4clone device yet.
 
@@ -167,16 +170,18 @@ change one yourself if a game runs better for you on another step.
 - Save states from other N64 cores don't crash the game any more, they are ignored
 - The installer checks first if Vulkan works, and removes old per-game core settings
 - Faster build: 1.4 to 1.5.1 were compiled without the profile data by mistake
+- **New uninstall script** for the Tools menu (added on January 2, the core is the same)
 
 ## How to install
 
 **1. Download** [`Mupen64Plus-pirry-1.5.2.zip`](Mupen64Plus-pirry-1.5.2.zip)
 from this repo.
 
-**2. Unzip it into `roms/tools/`** on the card with your games. You get three files:
+**2. Unzip it into `roms/tools/`** on the card with your games. You get four files:
 
 - `install_mupen64plus_pirry.sh`
 - `mupen64plus-pirry-1.5.2.tgz` (the core and all settings, keep it next to the script)
+- `uninstall_mupen64plus_pirry.sh`
 - `mupen64plus-pirry-1.5.2-README.txt`
 
 **3. Run it** on the handheld: **Tools → install_mupen64plus_pirry**.
@@ -188,6 +193,8 @@ screen until you press **Start + Select**. A log is written next to the script
 (`install_mupen64plus_pirry.log`).
 
 **4. Play.** N64 games now start with Mupen64Plus-pirry. You don't have to pick it.
+
+**Updating from an older version?** Just install over it, no uninstall needed.
 
 **What the installer changes**
 
@@ -207,10 +214,14 @@ screen until you press **Start + Select**. A log is written next to the script
 
 Before it changes anything, everything is backed up to
 `/home/ark/pirry-sicherung-<date>/`. Running the installer again is harmless.
-If you changed values in `mupen64plus-pirry.ini` yourself, your file stays and
-the new one is put next to it as `mupen64plus-pirry.ini.new`.
+An update replaces `mupen64plus-pirry.ini`. If you changed values yourself, your
+old file is in that backup folder as `mupen64plus-pirry.ini.alt`.
 
-**Uninstall:**
+**Uninstall:** run **Tools → uninstall_mupen64plus_pirry**. It removes the core and
+its settings and brings back the N64 settings from before the first install.
+ROMs, saves and all other settings stay as they are.
+
+To undo only the last install or update, use the script in its backup folder:
 
 ```bash
 bash /home/ark/pirry-sicherung-<date>/rueckbau.sh /home/ark/pirry-sicherung-<date>
