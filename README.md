@@ -262,8 +262,8 @@ games get slower. Some handhelds run warmer than others.
 
 - **Perfect Dark** and **GoldenEye** run, but still drop a bit in busy scenes. I'm
   still working on them.
-- **Beetle Adventure Racing** (USA) is still a bit too slow and the sound has
-  small gaps. **Madden NFL 2002** has a few short hitches. Both are on my list.
+- **Beetle Adventure Racing** (USA) can drop for a moment, with a short gap in
+  the sound. **Madden NFL 2002** has a few short hitches. Both are on my list.
 - Some hitches are in the game itself and were there on the real console too
   (Brunswick Bowling).
 - ISS 64 draws shadows as squares.
