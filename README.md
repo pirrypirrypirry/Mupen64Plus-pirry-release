@@ -127,8 +127,7 @@ change one yourself if a game runs better for you on another step.
     28 → 49 new frames per second, longest hitch 615 → 54 ms)
   - many smaller Vulkan fixes: copies of frames that are never shown are
     skipped, fewer state changes, less GPU time per frame
-  - profile-guided build trained on 45 games (QB Club +12 % new frames,
-    nothing got slower)
+  - profile-guided build trained on 74 games
 - **Smooth from the first second**
   - shader lists for 226 games: shaders are built while the game loads, not
     in the middle of a level
@@ -156,16 +155,29 @@ change one yourself if a game runs better for you on another step.
 - **arkos4clone:** since 1.5.1 the installer also handles its SD card modes
   (see below). Not tested by me on a real arkos4clone device yet.
 
+## New in 1.5.2
+
+- **Drop turbo reworked:** smaller steps, and it learns how much CPU time each step costs.
+  Games with heavy drops gain the most, for example Destruction Derby 64.
+- **Mario Tennis:** smooth in the USA version too, about 90 % fewer picture copies
+- **Zelda - Ocarina of Time:** no more white flicker or wrong colors in the pause menu
+- **Vigilante 8** with two players: no more constant gaps in the sound
+- **1080 Snowboarding:** no more thin vertical lines in the logos and on the title screen
+- **RK3566 with dArkOS:** the system volume works now
+- Save states from other N64 cores don't crash the game any more, they are ignored
+- The installer checks first if Vulkan works, and removes old per-game core settings
+- Faster build: 1.4 to 1.5.1 were compiled without the profile data by mistake
+
 ## How to install
 
-**1. Download** [`Mupen64Plus-pirry-1.5.1.zip`](Mupen64Plus-pirry-1.5.1.zip)
+**1. Download** [`Mupen64Plus-pirry-1.5.2.zip`](Mupen64Plus-pirry-1.5.2.zip)
 from this repo.
 
 **2. Unzip it into `roms/tools/`** on the card with your games. You get three files:
 
 - `install_mupen64plus_pirry.sh`
-- `mupen64plus-pirry-1.5.1.tgz` (the core and all settings, keep it next to the script)
-- `mupen64plus-pirry-1.5.1-README.txt`
+- `mupen64plus-pirry-1.5.2.tgz` (the core and all settings, keep it next to the script)
+- `mupen64plus-pirry-1.5.2-README.txt`
 
 **3. Run it** on the handheld: **Tools → install_mupen64plus_pirry**.
 Or from a terminal: `bash /roms/tools/install_mupen64plus_pirry.sh`
@@ -190,7 +202,7 @@ screen until you press **Start + Select**. A log is written next to the script
   On arkos4clone it also does that in `es_systems.cfg.sd1`, `.sd2` and
   `.dual`, because its EmulationStation copies one of those over
   `es_systems.cfg` on every start. 1.5 missed that, so the core was gone again
-  right after the install. That's the only change in 1.5.1, the core is the same.
+  right after the install.
 - sets N64 to this core and to the `performance` governor in EmulationStation
 
 Before it changes anything, everything is backed up to
@@ -221,7 +233,7 @@ In the Quick Menu under Core Options:
 | Option | Default | What it does |
 |---|---|---|
 | **Frame Display** | Off | Small status line with new frames per second, frame gap and speed. This is what I measure with. |
-| **Diagnostic Log** | Off | Detailed log, only needed for bug reports |
+| **Diagnostic Log** | Off | Game settings and one line per second in the RetroArch log, for bug reports. Also turn on Settings → Logging → Logging Verbosity and Log to File. |
 
 > **About RetroArch's FPS counter:** it counts how often the screen is
 > updated, not how many new pictures the game draws. With this core it shows
@@ -250,8 +262,10 @@ games get slower. Some handhelds run warmer than others.
 
 - **Perfect Dark** and **GoldenEye** run, but still drop a bit in busy scenes. I'm
   still working on them.
+- **Beetle Adventure Racing** (USA) is still a bit too slow and the sound has
+  small gaps. **Madden NFL 2002** has a few short hitches. Both are on my list.
 - Some hitches are in the game itself and were there on the real console too
-  (Brunswick Bowling, parts of Madden NFL 2002).
+  (Brunswick Bowling).
 - ISS 64 draws shadows as squares.
 - Not every game has been tested. If one gives you trouble, open an issue with
   the game name, the region and what happens.
@@ -260,6 +274,11 @@ games get slower. Some handhelds run warmer than others.
 
 I'm still at it: more speed, the heavy Rare games, more games tested. New
 builds will follow. Feedback and game reports are welcome.
+
+## Source code
+
+The source code of the core, with build instructions:
+https://github.com/pirrypirrypirry/Mupen64Plus-pirry
 
 ## License and credits
 
